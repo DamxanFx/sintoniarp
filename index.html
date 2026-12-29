@@ -3,107 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sintonia RolePlay</title>
-<meta name="claude:search" content="Página de un servidor de rol de SAMP llamado Sintonia RolePlay. Muestra información, pasos para entrar, reglas y botones, con un diseño rosado. Sirve como web de presentación de un servidor de GTA San Andreas Multiplayer.">
-<style>
-:root{--bg:#1c0b16;--card:#2b1122;--pink:#ff6fb5;--soft:#ffc2df;--text:#fff1f8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
-section,header,footer{max-width:640px;margin:auto;padding:24px 18px}
-h1,h2{line-height:1.15;margin:0 0 12px}
-h2{color:var(--pink);font-size:1.35rem}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
-<style>
-body{background:radial-gradient(circle at 50% 0,#5a1842,var(--bg) 60%) fixed,var(--bg)}
-.view{display:none}.view.on{display:block;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
-.view section{padding-top:18px}
-h2{font-size:1.9rem;text-align:center;text-shadow:0 0 18px #ff6fb5aa}
-.card{border:1px solid #ff6fb555;background:linear-gradient(135deg,#3a1630,#240d1c);box-shadow:0 6px 18px #0006}
-.back{display:inline-block;margin-bottom:14px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.menu a{display:block;padding:18px 8px;border-radius:18px;text-decoration:none;color:var(--text);font-weight:700;border:2px solid var(--pink);background:linear-gradient(135deg,#4a1a3b,#2b1122);box-shadow:0 0 18px #ff6fb544}
-.menu a span{display:block;font-size:2rem}
-</style>
+<title>Sintonia RolePlay | Servidor de rol de GTA San Andreas (SA-MP)</title>
+<meta name="description" content="Sintonia RolePlay es un servidor de rol para SA-MP. Conéctate a 162.35.51.99:7002, conoce cómo entrar, las reglas y la tienda.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://sintoniarp.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sintonia RolePlay">
+<meta property="og:description" content="Servidor de rol de GTA San Andreas (SA-MP). IP: 162.35.51.99:7002">
+<meta property="og:url" content="https://sintoniarp.netlify.app/">
+<meta property="og:image" content="https://sintoniarp.netlify.app/compartir.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="banner.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<div id="inicio" class="view on">
-<img src="banner.webp" alt="Banner de Sintonia RolePlay" style="display:block;width:100%;max-width:900px;height:auto;margin:auto">
-<header>
-<style>
-header{text-align:center}
-.logo{display:block;width:240px;max-width:75%;aspect-ratio:1;object-fit:cover;height:auto;margin:0 auto 14px;border-radius:50%;box-shadow:0 0 36px #ff6fb588}
-h1{font-size:2.3rem}h1 span{color:var(--pink);display:block}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.b{border:2px solid var(--pink);border-radius:99px;padding:11px 20px;font:700 1rem system-ui;text-decoration:none;color:var(--soft);background:none}
-.b.f{background:var(--pink);color:var(--bg)}
-</style>
-<img class="logo" src="logo.jpg" alt="Logo de Sintonia">
-<h1>Sintonia <span>RolePlay</span></h1>
-<p>Tu historia en San Andreas empieza aquí.</p>
-<nav class="menu" aria-label="Menú">
-<a href="#entrar"><span>🎮</span>Cómo entrar</a>
-<a href="#tienda"><span>🛒</span>Tienda</a>
-<a href="#info"><span>📋</span>Información</a>
-<a href="#reglas"><span>📜</span>Reglas</a>
-</nav>
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="favicon.png" alt="" width="36" height="36">Sintonia RP</a>
+  <button type="button" id="abrir" class="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#entrar">Cómo entrar</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#info">Información</a>
+    <a href="#novedades">Novedades</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
 </header>
+
+<main>
+<div id="inicio" class="view on">
+  <div class="hero">
+    <img class="logo" src="logo.webp" alt="Logo de Sintonia" width="520" height="520">
+    <div>
+      <h1>Sintonia RolePlay</h1>
+      <p class="lema">Tu historia en San Andreas empieza aquí.</p>
+      <div class="acciones">
+        <a class="btn rojo" href="#entrar">Jugar ahora</a>
+        <button type="button" class="btn discord">Unirse al Discord</button>
+      </div>
+      <div class="estado" id="estado" role="status">
+        <i class="punto"></i>
+        <div><b id="estado-texto">Consultando servidor…</b><span class="ip">162.35.51.99:7002</span></div>
+        <button type="button" class="btn chico copiar">Copiar IP</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Lo que puedes vivir</h2>
+    <div class="rejilla tres">
+      <a class="tarjeta" href="#info"><b>Trabajos</b>Gana dinero y haz crecer a tu personaje.</a>
+      <a class="tarjeta" href="#info"><b>Facciones</b>Policías, médicos, bandas y más.</a>
+      <a class="tarjeta" href="#info"><b>Casas y vehículos</b>Compra lo tuyo dentro del juego.</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Explora el servidor</h2>
+    <div class="rejilla dos menu">
+      <a class="tarjeta" href="#entrar"><b>Cómo entrar</b>Tres pasos y la IP.</a>
+      <a class="tarjeta" href="#tienda"><b>Tienda</b>VIP, monedas y más.</a>
+      <a class="tarjeta" href="#info"><b>Información</b>Sobre el servidor.</a>
+      <a class="tarjeta" href="#reglas"><b>Reglas</b>Lee antes de jugar.</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Novedades</h2>
+    <div class="tarjeta"><b>Sin anuncios por ahora</b>Aquí aparecerán las noticias del servidor.</div>
+  </section>
 </div>
-<div id="info" class="view"><section>
-<a class="b back" href="#inicio">← Volver</a>
-<style>
-.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:10px}
-.card b{color:var(--soft)}
-</style>
-<h2>Sobre el servidor</h2>
-<p>Sintonia RolePlay es un servidor de rol para SAMP donde creas tu personaje y vives tu propia historia.</p>
-<p><small>Texto de ejemplo: cámbialo por lo que tenga tu servidor.</small></p>
-<div class="card"><b>Trabajos</b><br>Gana dinero y haz crecer a tu personaje.</div>
-<div class="card"><b>Facciones</b><br>Policías, médicos, bandas y más.</div>
-<div class="card"><b>Casas y vehículos</b><br>Compra lo tuyo dentro del juego.</div>
-</section></div>
+
 <div id="entrar" class="view"><section>
-<a class="b back" href="#inicio">← Volver</a>
-<h2>Cómo entrar</h2>
-<ol>
-<li>Instala GTA San Andreas y el cliente de SAMP.</li>
-<li>Agrega la IP del servidor a tus favoritos.</li>
-<li>Entra, regístrate y crea tu personaje.</li>
-</ol>
-<div class="card" style="text-align:center">IP del servidor<br><b id="ip" style="font-size:1.3rem;user-select:all">162.35.51.99:7002</b><br><button type="button" class="b f" id="copiar" style="margin-top:10px;cursor:pointer">Copiar IP</button></div>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Cómo entrar</h2>
+  <ol class="pasos">
+    <li>Instala GTA San Andreas y el cliente de SAMP.</li>
+    <li>Agrega la IP del servidor a tus favoritos.</li>
+    <li>Entra, regístrate y crea tu personaje.</li>
+  </ol>
+  <div class="tarjeta centro">IP del servidor<span class="ipgrande">162.35.51.99:7002</span><button type="button" class="btn rojo copiar">Copiar IP</button></div>
 </section></div>
+
 <div id="tienda" class="view"><section>
-<a class="b back" href="#inicio">← Volver</a>
-<h2>Tienda</h2>
-<div class="card"><b>Coins</b><br>Paquetes y precios: próximamente.</div>
-<div class="card"><b>VIP</b><br>Beneficios y precio: próximamente.</div>
-<div class="card"><b>Vehículos</b><br>Modelos y precios: próximamente.</div>
-<div class="card"><b>Casas y negocios</b><br>Disponibles y precios: próximamente.</div>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Tienda</h2>
+  <div class="filtros" role="group" aria-label="Categorías">
+    <button type="button" data-cat="todo" aria-pressed="true">Todo</button>
+    <button type="button" data-cat="vip" aria-pressed="false">VIP</button>
+    <button type="button" data-cat="monedas" aria-pressed="false">Monedas</button>
+    <button type="button" data-cat="vehiculos" aria-pressed="false">Vehículos</button>
+    <button type="button" data-cat="propiedades" aria-pressed="false">Propiedades</button>
+  </div>
+  <div class="rejilla dos">
+    <div class="tarjeta producto" data-cat="vip"><b>VIP</b>Beneficios y precio: próximamente.</div>
+    <div class="tarjeta producto" data-cat="monedas"><b>Coins</b>Paquetes y precios: próximamente.</div>
+    <div class="tarjeta producto" data-cat="vehiculos"><b>Vehículos</b>Modelos y precios: próximamente.</div>
+    <div class="tarjeta producto" data-cat="propiedades"><b>Casas y negocios</b>Disponibles y precios: próximamente.</div>
+  </div>
 </section></div>
+
 <div id="reglas" class="view"><section>
-<a class="b back" href="#inicio">← Volver</a>
-<h2>Reglas básicas</h2>
-<p><small>Reglas de ejemplo.</small></p>
-<div class="card"><b>Respeto</b><br>Nada de insultos fuera del personaje.</div>
-<div class="card"><b>No DM</b><br>No mates sin una razón de rol.</div>
-<div class="card"><b>No PG</b><br>No hagas cosas irreales con tu personaje.</div>
-<div class="card"><b>No MG</b><br>No uses en el juego información de fuera del rol.</div>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Reglas básicas</h2>
+  <p class="nota">Reglas de ejemplo.</p>
+  <h3>Convivencia</h3>
+  <details open><summary>Respeto</summary><p>Nada de insultos fuera del personaje.</p></details>
+  <h3>Juego de rol</h3>
+  <details><summary>No DM (DeathMatch)</summary><p>No mates sin una razón de rol.</p></details>
+  <details><summary>No PG (PowerGaming)</summary><p>No hagas cosas irreales con tu personaje.</p></details>
+  <details><summary>No MG (MetaGaming)</summary><p>No uses en el juego información de fuera del rol.</p></details>
 </section></div>
-<footer style="text-align:center;color:var(--soft)">Sintonia RolePlay</footer>
-<script>
-function ver(){
-var id=location.hash.slice(1),el=document.getElementById(id);
-if(!el||!el.classList.contains('view'))el=document.getElementById('inicio');
-document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v===el)});
-window.scrollTo({top:0,behavior:'instant'});
-}
-addEventListener('hashchange',ver);ver();
-document.getElementById('copiar').addEventListener('click',function(){
-var b=this,f=function(){b.textContent='Mantén presionada la IP'};
-try{navigator.clipboard.writeText(document.getElementById('ip').textContent).then(function(){b.textContent='¡IP copiada!'},f)}catch(e){f()}
-});
-</script>
+
+<div id="info" class="view"><section>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Sobre el servidor</h2>
+  <img class="banner" src="banner.webp" alt="Banner de Sintonia RolePlay" width="682" height="394" loading="lazy">
+  <p>Sintonia RolePlay es un servidor de rol para SAMP donde creas tu personaje y vives tu propia historia.</p>
+  <p class="nota">Texto de ejemplo.</p>
+  <div class="rejilla tres">
+    <div class="tarjeta"><b>Trabajos</b>Gana dinero y haz crecer a tu personaje.</div>
+    <div class="tarjeta"><b>Facciones</b>Policías, médicos, bandas y más.</div>
+    <div class="tarjeta"><b>Casas y vehículos</b>Compra lo tuyo dentro del juego.</div>
+  </div>
+</section></div>
+
+<div id="novedades" class="view"><section>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Novedades y anuncios</h2>
+  <div class="tarjeta"><b>Sin anuncios por ahora</b>Aquí aparecerán las noticias del servidor.</div>
+</section></div>
+
+<div id="faq" class="view"><section>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuál es la IP?</summary><p>162.35.51.99:7002</p></details>
+  <details><summary>¿Qué necesito para jugar?</summary><p>GTA San Andreas y el cliente de SAMP.</p></details>
+  <details><summary>¿Cómo creo mi personaje?</summary><p>Entra al servidor, regístrate y crea tu personaje.</p></details>
+  <details><summary>¿Ya se puede comprar en la tienda?</summary><p>Los productos y precios se publicarán próximamente.</p></details>
+</section></div>
+
+<div id="contacto" class="view"><section>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Contacto</h2>
+  <div class="tarjeta"><b>Discord oficial</b><span class="discord-nota">El enlace se publicará pronto.</span><br><button type="button" class="btn rojo discord">Unirse al Discord</button></div>
+</section></div>
+</main>
+
+<footer>
+  <b>Sintonia RolePlay</b>
+  <span>162.35.51.99:7002</span>
+</footer>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
 </body>
 </html>
