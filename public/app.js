@@ -59,9 +59,9 @@ $$(".discord").forEach((b) =>
 );
 if (DISCORD_URL) $(".discord-nota").hidden = true;
 
-$$(".filtros button").forEach((b) =>
+$$("[data-cat][aria-pressed]").forEach((b) =>
   b.addEventListener("click", () => {
-    $$(".filtros button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $$("[data-cat][aria-pressed]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     $$(".producto").forEach((p) => (p.hidden = b.dataset.cat !== "todo" && p.dataset.cat !== b.dataset.cat));
   })
 );
@@ -81,3 +81,16 @@ async function estado() {
 }
 estado();
 setInterval(estado, 60000);
+
+let paso = 0;
+const pasos = $$(".paso");
+function mostrarPaso(n) {
+  paso = Math.max(0, Math.min(pasos.length - 1, n));
+  pasos.forEach((p, i) => (p.hidden = i !== paso));
+  $("#paso-n").textContent = paso + 1;
+  $("#paso-barra").style.width = ((paso + 1) / pasos.length) * 100 + "%";
+  $("#paso-antes").disabled = paso === 0;
+  $("#paso-despues").disabled = paso === pasos.length - 1;
+}
+$("#paso-antes").addEventListener("click", () => mostrarPaso(paso - 1));
+$("#paso-despues").addEventListener("click", () => mostrarPaso(paso + 1));

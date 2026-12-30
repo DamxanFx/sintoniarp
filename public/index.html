@@ -25,13 +25,12 @@
   <button type="button" id="abrir" class="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
   <nav id="nav" aria-label="Principal">
     <a href="#inicio">Inicio</a>
-    <a href="#entrar">Cómo entrar</a>
+    <a href="#entrar">Cómo jugar</a>
     <a href="#tienda">Tienda</a>
-    <a href="#reglas">Reglas</a>
-    <a href="#info">Información</a>
-    <a href="#novedades">Novedades</a>
-    <a href="#faq">Preguntas</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#reglas">Normativas</a>
+    <a href="#novedades">Noticias</a>
+    <a href="#contacto">Soporte</a>
+    <a href="#cuenta" class="acceso" id="nav-cuenta">Iniciar sesión</a>
   </nav>
 </header>
 
@@ -39,20 +38,32 @@
 <div id="inicio" class="view on">
   <div class="hero">
     <img class="logo" src="logo.webp" alt="Logo de Sintonia" width="520" height="520">
-    <div>
-      <h1>Sintonia RolePlay</h1>
-      <p class="lema">Tu historia en San Andreas empieza aquí.</p>
-      <div class="acciones">
-        <a class="btn rojo" href="#entrar">Jugar ahora</a>
-        <button type="button" class="btn discord">Unirse al Discord</button>
-      </div>
-      <div class="estado" id="estado" role="status">
-        <i class="punto"></i>
-        <div><b id="estado-texto">Consultando servidor…</b><span class="ip">162.35.51.99:7002</span></div>
-        <button type="button" class="btn chico copiar">Copiar IP</button>
-      </div>
+    <h1>Sintonia RolePlay</h1>
+    <p class="lema">Tu historia en San Andreas empieza aquí.</p>
+    <div class="acciones">
+      <a class="btn rojo" href="#entrar">Jugar ahora</a>
+      <button type="button" class="btn discord">Unirse al Discord</button>
+    </div>
+    <div class="estado" id="estado" role="status">
+      <i class="punto"></i>
+      <div><b id="estado-texto">Consultando servidor…</b><span class="ip">162.35.51.99:7002</span></div>
+      <button type="button" class="btn chico copiar">Copiar IP</button>
     </div>
   </div>
+
+  <section aria-labelledby="t-guia">
+    <h2 id="t-guia">Cómo entrar al servidor</h2>
+    <div class="guia">
+      <p class="contador" aria-live="polite">Paso <span id="paso-n">1</span> de 5</p>
+      <div class="barra-pasos"><i id="paso-barra"></i></div>
+      <article class="paso"><h3>Instala GTA San Andreas</h3><p>Necesitas el juego instalado en tu PC.</p></article>
+      <article class="paso" hidden><h3>Instala el cliente de SA-MP</h3><p>Es el programa que conecta tu juego con nuestro servidor.</p></article>
+      <article class="paso" hidden><h3>Únete al Discord</h3><p>Ahí se reúne la comunidad.</p><button type="button" class="btn discord">Unirse al Discord</button></article>
+      <article class="paso" hidden><h3>Agrega la IP a favoritos</h3><p class="ipgrande">162.35.51.99:7002</p><button type="button" class="btn rojo copiar">Copiar IP</button></article>
+      <article class="paso" hidden><h3>Entra y crea tu personaje</h3><p>Conéctate, regístrate dentro del juego y empieza tu historia.</p></article>
+      <div class="controles"><button type="button" class="btn chico" id="paso-antes" disabled>Anterior</button><button type="button" class="btn chico rojo" id="paso-despues">Siguiente</button></div>
+    </div>
+  </section>
 
   <section>
     <h2>Lo que puedes vivir</h2>
@@ -64,18 +75,18 @@
   </section>
 
   <section>
-    <h2>Explora el servidor</h2>
+    <h2>Explora el portal</h2>
     <div class="rejilla dos menu">
-      <a class="tarjeta" href="#entrar"><b>Cómo entrar</b>Tres pasos y la IP.</a>
       <a class="tarjeta" href="#tienda"><b>Tienda</b>VIP, monedas y más.</a>
-      <a class="tarjeta" href="#info"><b>Información</b>Sobre el servidor.</a>
-      <a class="tarjeta" href="#reglas"><b>Reglas</b>Lee antes de jugar.</a>
+      <a class="tarjeta" href="#reglas"><b>Normativas</b>Lee antes de jugar.</a>
+      <a class="tarjeta" href="#novedades"><b>Noticias</b>Anuncios del servidor.</a>
+      <a class="tarjeta" href="#faq"><b>Preguntas</b>Respuestas rápidas.</a>
     </div>
   </section>
 
-  <section>
-    <h2>Novedades</h2>
-    <div class="tarjeta"><b>Sin anuncios por ahora</b>Aquí aparecerán las noticias del servidor.</div>
+  <section class="llamado">
+    <h2>Tu próxima historia te espera</h2>
+    <div class="acciones"><a class="btn rojo" href="#cuenta">Crear mi cuenta</a><a class="btn" href="#entrar">Ver la guía</a></div>
   </section>
 </div>
 
@@ -153,13 +164,72 @@
   <h2>Contacto</h2>
   <div class="tarjeta"><b>Discord oficial</b><span class="discord-nota">El enlace se publicará pronto.</span><br><button type="button" class="btn rojo discord">Unirse al Discord</button></div>
 </section></div>
+<div id="privacidad" class="view"><section class="estrecho">
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Privacidad</h2>
+  <p>Al crear una cuenta guardamos tu correo, tu nombre de jugador, tu rango y la fecha de registro. La contraseña la gestiona Supabase de forma cifrada y el equipo no puede leerla.</p>
+  <p>Usamos esos datos solo para darte acceso al portal. El sitio está alojado en Netlify y las cuentas en Supabase.</p>
+</section></div>
+
+<div id="cuenta" class="view"><section class="estrecho">
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Mi cuenta</h2>
+  <div id="sin-sesion">
+    <div class="filtros" role="group" aria-label="Acceso">
+      <button type="button" data-form="f-entrar" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" data-form="f-registro" aria-pressed="false">Crear cuenta</button>
+      <button type="button" data-form="f-recuperar" aria-pressed="false">Olvidé mi contraseña</button>
+    </div>
+    <form id="f-entrar" class="tarjeta">
+      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
+      <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
+      <button class="btn rojo">Iniciar sesión</button>
+    </form>
+    <form id="f-registro" class="tarjeta" hidden>
+      <label>Nombre de jugador<input name="nombre" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
+      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
+      <label>Contraseña (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn rojo">Crear cuenta</button>
+    </form>
+    <form id="f-recuperar" class="tarjeta" hidden>
+      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
+      <button class="btn rojo">Enviar enlace</button>
+    </form>
+  </div>
+  <div id="con-sesion" hidden>
+    <div class="tarjeta"><b id="p-nombre"></b><span id="p-correo"></span><br>Rango: <span id="p-rol"></span><br>Miembro desde: <span id="p-fecha"></span></div>
+    <div class="rejilla dos"><div class="tarjeta"><b>Mis compras</b>Aún no disponible.</div><div class="tarjeta"><b>Mis tickets</b>Aún no disponible.</div></div>
+    <form id="f-nombre" class="tarjeta">
+      <label>Cambiar nombre de jugador<input name="nombre" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
+      <button class="btn rojo">Guardar nombre</button>
+    </form>
+    <button type="button" id="salir" class="btn">Cerrar sesión</button>
+  </div>
+  <p id="cuenta-msg" class="mensaje" role="status"></p>
+</section></div>
+
+<div id="nueva-clave" class="view"><section class="estrecho">
+  <h2>Nueva contraseña</h2>
+  <form id="f-clave" class="tarjeta">
+    <label>Contraseña nueva (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn rojo">Guardar contraseña</button>
+  </form>
+  <p id="clave-msg" class="mensaje" role="status"></p>
+</section></div>
 </main>
 
 <footer>
-  <b>Sintonia RolePlay</b>
-  <span>162.35.51.99:7002</span>
+  <div class="pie">
+    <div><b>Sintonia RolePlay</b><span>162.35.51.99:7002</span></div>
+    <div><strong>Servidor</strong><a href="#entrar">Cómo jugar</a><a href="#reglas">Normativas</a><a href="#info">Información</a></div>
+    <div><strong>Cuenta</strong><a href="#cuenta">Mi cuenta</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
+    <div><strong>Comunidad</strong><a href="#novedades">Noticias</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+  </div>
+  <p>Sintonia RolePlay no está afiliado a Rockstar Games ni a Take-Two Interactive.</p>
 </footer>
 <div id="aviso" role="status" aria-live="polite"></div>
+<script src="vendor/supabase.js" defer></script>
+<script src="cuenta.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
