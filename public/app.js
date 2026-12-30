@@ -1,5 +1,3 @@
-// Pega aquí el enlace de invitación y todos los botones de Discord funcionarán.
-const DISCORD_URL = "";
 const IP = "162.35.51.99:7002";
 
 const $ = (s) => document.querySelector(s);
@@ -52,12 +50,6 @@ async function copiar() {
 }
 $$(".copiar").forEach((b) => b.addEventListener("click", copiar));
 
-$$(".discord").forEach((b) =>
-  b.addEventListener("click", () =>
-    DISCORD_URL ? window.open(DISCORD_URL, "_blank", "noopener") : avisar("El enlace del Discord se publicará pronto")
-  )
-);
-if (DISCORD_URL) $(".discord-nota").hidden = true;
 
 $$("[data-cat][aria-pressed]").forEach((b) =>
   b.addEventListener("click", () => {
@@ -69,12 +61,14 @@ $$("[data-cat][aria-pressed]").forEach((b) =>
 async function estado() {
   const caja = $("#estado"), texto = $("#estado-texto");
   try {
-    const r = await fetch("/api/status");
+    const r = await fetch("/api/status", { signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw 0;
     const d = await r.json();
     caja.className = "estado " + (d.online ? "on" : "off");
     texto.textContent = d.online ? `En línea: ${d.jugadores} de ${d.maximo} jugadores` : "El servidor no respondió";
+    $("#estado-hora").textContent = "Actualizado: " + new Date(d.actualizado || Date.now()).toLocaleTimeString("es-DO", { hour: "numeric", minute: "2-digit" });
   } catch {
+    $("#estado-hora").textContent = "";
     caja.className = "estado";
     texto.textContent = "Estado no disponible";
   }

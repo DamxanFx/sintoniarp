@@ -41,12 +41,12 @@
     <h1>Sintonia RolePlay</h1>
     <p class="lema">Tu historia en San Andreas empieza aquí.</p>
     <div class="acciones">
-      <a class="btn rojo" href="#entrar">Jugar ahora</a>
-      <button type="button" class="btn discord">Unirse al Discord</button>
+      <a class="btn rosa" href="#entrar">Jugar ahora</a>
+      <a class="btn discord" href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Unirse al Discord</a>
     </div>
     <div class="estado" id="estado" role="status">
       <i class="punto"></i>
-      <div><b id="estado-texto">Consultando servidor…</b><span class="ip">162.35.51.99:7002</span></div>
+      <div><b id="estado-texto">Consultando servidor…</b><span class="ip">162.35.51.99:7002</span><small id="estado-hora"></small></div>
       <button type="button" class="btn chico copiar">Copiar IP</button>
     </div>
   </div>
@@ -58,10 +58,10 @@
       <div class="barra-pasos"><i id="paso-barra"></i></div>
       <article class="paso"><h3>Instala GTA San Andreas</h3><p>Necesitas el juego instalado en tu PC.</p></article>
       <article class="paso" hidden><h3>Instala el cliente de SA-MP</h3><p>Es el programa que conecta tu juego con nuestro servidor.</p></article>
-      <article class="paso" hidden><h3>Únete al Discord</h3><p>Ahí se reúne la comunidad.</p><button type="button" class="btn discord">Unirse al Discord</button></article>
-      <article class="paso" hidden><h3>Agrega la IP a favoritos</h3><p class="ipgrande">162.35.51.99:7002</p><button type="button" class="btn rojo copiar">Copiar IP</button></article>
+      <article class="paso" hidden><h3>Únete al Discord</h3><p>Ahí se reúne la comunidad.</p><a class="btn discord" href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Unirse al Discord</a></article>
+      <article class="paso" hidden><h3>Agrega la IP a favoritos</h3><p class="ipgrande">162.35.51.99:7002</p><button type="button" class="btn rosa copiar">Copiar IP</button></article>
       <article class="paso" hidden><h3>Entra y crea tu personaje</h3><p>Conéctate, regístrate dentro del juego y empieza tu historia.</p></article>
-      <div class="controles"><button type="button" class="btn chico" id="paso-antes" disabled>Anterior</button><button type="button" class="btn chico rojo" id="paso-despues">Siguiente</button></div>
+      <div class="controles"><button type="button" class="btn chico" id="paso-antes" disabled>Anterior</button><button type="button" class="btn chico rosa" id="paso-despues">Siguiente</button></div>
     </div>
   </section>
 
@@ -86,7 +86,7 @@
 
   <section class="llamado">
     <h2>Tu próxima historia te espera</h2>
-    <div class="acciones"><a class="btn rojo" href="#cuenta">Crear mi cuenta</a><a class="btn" href="#entrar">Ver la guía</a></div>
+    <div class="acciones"><a class="btn rosa" href="#cuenta">Crear mi cuenta</a><a class="btn" href="#entrar">Ver la guía</a></div>
   </section>
 </div>
 
@@ -98,7 +98,7 @@
     <li>Agrega la IP del servidor a tus favoritos.</li>
     <li>Entra, regístrate y crea tu personaje.</li>
   </ol>
-  <div class="tarjeta centro">IP del servidor<span class="ipgrande">162.35.51.99:7002</span><button type="button" class="btn rojo copiar">Copiar IP</button></div>
+  <div class="tarjeta centro">IP del servidor<span class="ipgrande">162.35.51.99:7002</span><button type="button" class="btn rosa copiar">Copiar IP</button></div>
 </section></div>
 
 <div id="tienda" class="view"><section>
@@ -162,7 +162,7 @@
 <div id="contacto" class="view"><section>
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Contacto</h2>
-  <div class="tarjeta"><b>Discord oficial</b><span class="discord-nota">El enlace se publicará pronto.</span><br><button type="button" class="btn rojo discord">Unirse al Discord</button></div>
+  <div class="tarjeta"><b>Discord oficial</b><span>Entra para hablar con la comunidad y el equipo.</span><br><a class="btn rosa discord" href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Unirse al Discord</a></div>
 </section></div>
 <div id="privacidad" class="view"><section class="estrecho">
   <a class="volver" href="#inicio">Volver al inicio</a>
@@ -183,17 +183,17 @@
     <form id="f-entrar" class="tarjeta">
       <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
       <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
-      <button class="btn rojo">Iniciar sesión</button>
+      <button class="btn rosa">Iniciar sesión</button>
     </form>
     <form id="f-registro" class="tarjeta" hidden>
       <label>Nombre de jugador<input name="nombre" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
       <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
       <label>Contraseña (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
-      <button class="btn rojo">Crear cuenta</button>
+      <button class="btn rosa">Crear cuenta</button>
     </form>
     <form id="f-recuperar" class="tarjeta" hidden>
       <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
-      <button class="btn rojo">Enviar enlace</button>
+      <button class="btn rosa">Enviar enlace</button>
     </form>
   </div>
   <div id="con-sesion" hidden>
@@ -201,7 +201,7 @@
     <div class="rejilla dos"><div class="tarjeta"><b>Mis compras</b>Aún no disponible.</div><div class="tarjeta"><b>Mis tickets</b>Aún no disponible.</div></div>
     <form id="f-nombre" class="tarjeta">
       <label>Cambiar nombre de jugador<input name="nombre" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
-      <button class="btn rojo">Guardar nombre</button>
+      <button class="btn rosa">Guardar nombre</button>
     </form>
     <button type="button" id="salir" class="btn">Cerrar sesión</button>
   </div>
@@ -212,7 +212,7 @@
   <h2>Nueva contraseña</h2>
   <form id="f-clave" class="tarjeta">
     <label>Contraseña nueva (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
-    <button class="btn rojo">Guardar contraseña</button>
+    <button class="btn rosa">Guardar contraseña</button>
   </form>
   <p id="clave-msg" class="mensaje" role="status"></p>
 </section></div>
@@ -223,7 +223,7 @@
     <div><b>Sintonia RolePlay</b><span>162.35.51.99:7002</span></div>
     <div><strong>Servidor</strong><a href="#entrar">Cómo jugar</a><a href="#reglas">Normativas</a><a href="#info">Información</a></div>
     <div><strong>Cuenta</strong><a href="#cuenta">Mi cuenta</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
-    <div><strong>Comunidad</strong><a href="#novedades">Noticias</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+    <div><strong>Comunidad</strong><a href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Discord</a><a href="#novedades">Noticias</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
   </div>
   <p>Sintonia RolePlay no está afiliado a Rockstar Games ni a Take-Two Interactive.</p>
 </footer>

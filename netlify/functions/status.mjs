@@ -34,6 +34,8 @@ export default async () => {
   } catch {
     body = { online: false };
   }
+  body.actualizado = new Date().toISOString();
+  console.log("estado", JSON.stringify(body));
   return Response.json(body, { headers: { "Cache-Control": "public, max-age=30" } });
 };
 
