@@ -51,13 +51,6 @@ async function copiar() {
 $$(".copiar").forEach((b) => b.addEventListener("click", copiar));
 
 
-$$("[data-cat][aria-pressed]").forEach((b) =>
-  b.addEventListener("click", () => {
-    $$("[data-cat][aria-pressed]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    $$(".producto").forEach((p) => (p.hidden = b.dataset.cat !== "todo" && p.dataset.cat !== b.dataset.cat));
-  })
-);
-
 async function estado() {
   const caja = $("#estado"), texto = $("#estado-texto");
   try {

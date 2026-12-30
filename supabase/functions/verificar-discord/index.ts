@@ -36,6 +36,7 @@ Deno.serve(async (req) => {
     const { error } = await admin.from("perfiles").update({
       discord_id: yo.id,
       discord_nombre: yo.global_name || yo.username,
+      discord_usuario: yo.username,
       miembro_en: miembro ? new Date().toISOString() : null,
     }).eq("id", user.id);
     if (error) throw error;

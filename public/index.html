@@ -26,10 +26,12 @@
   <nav id="nav" aria-label="Principal">
     <a href="#inicio">Inicio</a>
     <a href="#entrar">Cómo jugar</a>
+    <a href="#guias">Guías</a>
     <a href="#tienda">Tienda</a>
     <a href="#reglas">Normativas</a>
     <a href="#novedades">Noticias</a>
     <a href="#soporte">Soporte</a>
+    <a href="#cuenta">Mi cuenta</a>
   </nav>
 </header>
 
@@ -93,7 +95,7 @@
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Cómo entrar</h2>
   <ol class="pasos">
-    <li>Instala GTA San Andreas y el cliente de SAMP.</li>
+    <li>Instala GTA San Andreas y el cliente de SA-MP.</li>
     <li>Agrega la IP del servidor a tus favoritos.</li>
     <li>Entra, regístrate y crea tu personaje.</li>
   </ol>
@@ -103,38 +105,90 @@
 <div id="tienda" class="view"><section>
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Tienda</h2>
+  <p class="nota">Pides desde aquí y el equipo te confirma el pago y la entrega por ticket. La web no cobra nada.</p>
+  <label id="caja-personaje">Nombre de tu personaje<input id="personaje" maxlength="24" placeholder="Nombre_Apellido" autocomplete="off"></label>
   <div class="filtros" role="group" aria-label="Categorías">
     <button type="button" data-cat="todo" aria-pressed="true">Todo</button>
     <button type="button" data-cat="vip" aria-pressed="false">VIP</button>
     <button type="button" data-cat="monedas" aria-pressed="false">Monedas</button>
     <button type="button" data-cat="vehiculos" aria-pressed="false">Vehículos</button>
     <button type="button" data-cat="propiedades" aria-pressed="false">Propiedades</button>
+    <button type="button" data-cat="otros" aria-pressed="false">Otros</button>
   </div>
-  <div class="rejilla dos">
-    <div class="tarjeta producto" data-cat="vip"><b>VIP</b>Beneficios y precio: próximamente.</div>
-    <div class="tarjeta producto" data-cat="monedas"><b>Coins</b>Paquetes y precios: próximamente.</div>
-    <div class="tarjeta producto" data-cat="vehiculos"><b>Vehículos</b>Modelos y precios: próximamente.</div>
-    <div class="tarjeta producto" data-cat="propiedades"><b>Casas y negocios</b>Disponibles y precios: próximamente.</div>
-  </div>
+  <p class="mensaje" id="msg-tienda" role="status"></p>
+  <button type="button" class="btn rosa entrar-discord" id="tienda-entrar">Entrar con Discord para pedir</button>
+  <div id="productos" class="rejilla dos"><p class="nota">Cargando…</p></div>
+  <form id="f-producto" class="tarjeta editor" hidden>
+    <b>Agregar o editar producto</b>
+    <input type="hidden" name="id">
+    <label>Categoría<select name="categoria"><option value="vip">VIP</option><option value="monedas">Monedas</option><option value="vehiculos">Vehículos</option><option value="propiedades">Propiedades</option><option value="otros">Otros</option></select></label>
+    <label>Nombre<input name="nombre" minlength="2" maxlength="80" required></label>
+    <label>Precio (opcional)<input name="precio" maxlength="40"></label>
+    <label>Descripción (opcional)<textarea name="descripcion" rows="3" maxlength="1000"></textarea></label>
+    <button class="btn rosa">Guardar</button> <button type="reset" class="btn">Limpiar</button>
+  </form>
 </section></div>
 
 <div id="reglas" class="view"><section>
   <a class="volver" href="#inicio">Volver al inicio</a>
-  <h2>Reglas básicas</h2>
-  <p class="nota">Reglas de ejemplo.</p>
-  <h3>Convivencia</h3>
-  <details open><summary>Respeto</summary><p>Nada de insultos fuera del personaje.</p></details>
-  <h3>Juego de rol</h3>
-  <details><summary>No DM (DeathMatch)</summary><p>No mates sin una razón de rol.</p></details>
-  <details><summary>No PG (PowerGaming)</summary><p>No hagas cosas irreales con tu personaje.</p></details>
-  <details><summary>No MG (MetaGaming)</summary><p>No uses en el juego información de fuera del rol.</p></details>
+  <h2>Normativas</h2>
+  <label>Buscar en las normas<input type="search" id="buscar-regla" autocomplete="off"></label>
+  <div id="indice-regla" class="filtros"></div>
+  <p class="mensaje" id="msg-regla" role="status"></p>
+  <div id="lista-regla"><p class="nota">Cargando…</p></div>
+  <form id="f-regla" class="tarjeta editor" hidden>
+    <b>Agregar o editar norma</b>
+    <input type="hidden" name="id">
+    <label>Categoría<input name="categoria" minlength="2" maxlength="60" required></label>
+    <label>Título<input name="titulo" minlength="3" maxlength="120" required></label>
+    <label>Texto<textarea name="texto" rows="4" maxlength="5000" required></textarea></label>
+    <button class="btn rosa">Guardar</button> <button type="reset" class="btn">Limpiar</button>
+  </form>
+</section></div>
+
+<div id="guias" class="view"><section>
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Guías</h2>
+  <label>Buscar una guía<input type="search" id="buscar-guia" autocomplete="off"></label>
+  <div id="indice-guia" class="filtros"></div>
+  <p class="mensaje" id="msg-guia" role="status"></p>
+  <div id="lista-guia"><p class="nota">Cargando…</p></div>
+  <form id="f-guia" class="tarjeta editor" hidden>
+    <b>Agregar o editar guía</b>
+    <input type="hidden" name="id">
+    <label>Categoría<input name="categoria" minlength="2" maxlength="60" required></label>
+    <label>Título<input name="titulo" minlength="3" maxlength="120" required></label>
+    <label>Texto<textarea name="texto" rows="4" maxlength="5000" required></textarea></label>
+    <button class="btn rosa">Guardar</button> <button type="reset" class="btn">Limpiar</button>
+  </form>
+</section></div>
+
+<div id="cuenta" class="view"><section class="estrecho">
+  <a class="volver" href="#inicio">Volver al inicio</a>
+  <h2>Mi cuenta</h2>
+  <div id="cuenta-fuera" class="tarjeta">
+    <b>Entra con tu Discord</b>
+    <span>Sin contraseñas nuevas: usa la cuenta con la que estás en el servidor.</span><br>
+    <button type="button" class="btn rosa entrar-discord">Entrar con Discord</button>
+  </div>
+  <div id="cuenta-dentro" hidden>
+    <div class="tarjeta"><b id="c-nombre"></b><span id="c-datos"></span></div>
+    <form id="f-personaje" class="tarjeta">
+      <label>Nombre de tu personaje<input name="nombre" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" placeholder="Nombre_Apellido" required></label>
+      <button class="btn rosa">Guardar</button>
+    </form>
+    <h3>Mis pedidos</h3><div id="c-pedidos"></div>
+    <h3>Mis tickets</h3><div id="c-tickets"></div>
+    <div class="acciones izq"><a class="btn rosa" href="#soporte">Ir a Soporte</a><button type="button" class="btn" id="c-salir">Cerrar sesión</button></div>
+  </div>
+  <p class="mensaje" id="msg-cuenta" role="status"></p>
 </section></div>
 
 <div id="info" class="view"><section>
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Sobre el servidor</h2>
   <img class="banner" src="banner.webp" alt="Banner de Sintonia RolePlay" width="682" height="394" loading="lazy">
-  <p>Sintonia RolePlay es un servidor de rol para SAMP donde creas tu personaje y vives tu propia historia.</p>
+  <p>Sintonia RolePlay es un servidor de rol para SA-MP donde creas tu personaje y vives tu propia historia.</p>
   <p class="nota">Texto de ejemplo.</p>
   <div class="rejilla tres">
     <div class="tarjeta"><b>Trabajos</b>Gana dinero y haz crecer a tu personaje.</div>
@@ -160,10 +214,10 @@
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Cuál es la IP?</summary><p>162.35.51.99:7002</p></details>
-  <details><summary>¿Qué necesito para jugar?</summary><p>GTA San Andreas y el cliente de SAMP.</p></details>
+  <details><summary>¿Qué necesito para jugar?</summary><p>GTA San Andreas y el cliente de SA-MP.</p></details>
   <details><summary>¿Cómo creo mi personaje?</summary><p>Entra al servidor, regístrate y crea tu personaje.</p></details>
   <details><summary>¿Cómo pido ayuda?</summary><p>Entra en Soporte, verifica tu Discord y abre un ticket. El equipo te responde ahí mismo.</p></details>
-  <details><summary>¿Ya se puede comprar en la tienda?</summary><p>Los productos y precios se publicarán próximamente.</p></details>
+  <details><summary>¿Ya se puede comprar en la tienda?</summary><p>Puedes pedir lo que esté publicado en la Tienda. El pago se acuerda con el equipo por ticket.</p></details>
 </section></div>
 
 <div id="contacto" class="view"><section>
@@ -236,14 +290,15 @@
 <footer>
   <div class="pie">
     <div><b>Sintonia RolePlay</b><span>162.35.51.99:7002</span></div>
-    <div><strong>Servidor</strong><a href="#entrar">Cómo jugar</a><a href="#reglas">Normativas</a><a href="#info">Información</a></div>
-    <div><strong>Ayuda</strong><a href="#soporte">Abrir un ticket</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
+    <div><strong>Servidor</strong><a href="#entrar">Cómo jugar</a><a href="#guias">Guías</a><a href="#reglas">Normativas</a><a href="#info">Información</a></div>
+    <div><strong>Ayuda</strong><a href="#cuenta">Mi cuenta</a><a href="#soporte">Abrir un ticket</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
     <div><strong>Comunidad</strong><a href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Discord</a><a href="#novedades">Noticias</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
   </div>
   <p>Sintonia RolePlay no está afiliado a Rockstar Games ni a Take-Two Interactive.</p>
 </footer>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script src="vendor/supabase.js" defer></script>
+<script src="portal.js" defer></script>
 <script src="soporte.js" defer></script>
 <script src="app.js" defer></script>
 </body>

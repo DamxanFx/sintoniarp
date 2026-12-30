@@ -16,13 +16,15 @@
     return e;
   };
   const recordar = {
-    poner: () => { try { sessionStorage.setItem("ir-soporte", "1"); } catch {} },
+    poner: () => { try { sessionStorage.setItem("ir-soporte", location.hash.slice(1) || "soporte"); } catch {} },
     sacar: () => { try { const v = sessionStorage.getItem("ir-soporte"); sessionStorage.removeItem("ir-soporte"); return v; } catch { return null; } },
   };
 
   // Al volver de Discord, regresar a la pantalla de soporte.
   const regreso = location.search + location.hash;
-  if (recordar.sacar() || regreso.includes("error_description=")) location.hash = "soporte";
+  const destino = recordar.sacar();
+  if (regreso.includes("error_description=")) location.hash = "soporte";
+  else if (destino) location.hash = destino;
 
   if (!window.supabase) return msg("No se pudo cargar el soporte. Recarga la página.");
   const db = window.supabase.createClient(URL_BASE, CLAVE, { auth: { flowType: "pkce" } });
@@ -37,6 +39,7 @@
       if (d.external?.discord) return;
       document.querySelectorAll(".entrar-discord").forEach((b) => (b.disabled = true));
       msg("El acceso con Discord se está activando. Mientras tanto, escríbenos por Discord.");
+      $("#msg-cuenta").textContent = "El acceso con Discord se está activando.";
     })
     .catch(() => {});
 
@@ -80,6 +83,9 @@
     $("#sin-miembro").hidden = miembro || equipo;
     $("#panel").hidden = !(miembro || equipo);
     $("#f-ticket").hidden = !miembro;
+    // El equipo ve primero los tickets; los jugadores, el formulario.
+    if (equipo) $("#lista").after($("#f-ticket"));
+    else $("#lista-titulo").before($("#f-ticket"));
     $("#lista-titulo").textContent = equipo ? "Tickets de los jugadores" : "Mis tickets";
     $("#quien").textContent = `${perfil.discord_nombre || "Sin verificar"} (${RANGOS[perfil.rol]})`;
     $("#rangos").hidden = perfil.rol !== "dueno";
@@ -105,7 +111,8 @@
   }
 
   async function abrirTicket(id) {
-    if (abierto !== id) $("#f-respuesta").reset();
+    const primera = abierto !== id;
+    if (primera) $("#f-respuesta").reset();
     abierto = id;
     const [t, m] = await Promise.all([
       db.from("tickets").select("*").eq("id", id).single(),
@@ -129,22 +136,24 @@
     $('[data-estado="abierto"]').hidden = !equipo || !cerrado;
     $("#lista-vista").hidden = true;
     $("#ticket").hidden = false;
+    if (primera && location.hash === "#soporte") $("#ticket").scrollIntoView({ block: "start" });
   }
 
   async function gente() {
-    const { data, error } = await db.from("perfiles").select("id,rol,discord_nombre").not("discord_id", "is", null).neq("id", usuario.id).order("discord_nombre");
+    const { data, error } = await db.from("perfiles").select("id,rol,discord_nombre,discord_usuario").not("discord_id", "is", null).neq("id", usuario.id).order("discord_nombre");
     if (error) return;
     $("#gente").replaceChildren(
       ...data.map((p) => {
         const fila = crear("label", "", "persona"), sel = crear("select");
         for (const [valor, nombre] of Object.entries(RANGOS)) if (valor !== "dueno") sel.add(new Option(nombre, valor, false, valor === p.rol));
+        const quien = `${p.discord_nombre} (@${p.discord_usuario || "sin usuario"})`;
         sel.addEventListener("change", async () => {
-          if (!confirm(`¿Dar el rango ${RANGOS[sel.value]} a ${p.discord_nombre}?`)) return (sel.value = p.rol);
+          if (!confirm(`¿Dar el rango ${RANGOS[sel.value]} a ${quien}?`)) return (sel.value = p.rol);
           const { error } = await db.rpc("cambiar_rol", { p_usuario: p.id, p_rol: sel.value });
           msg(error ? error.message : "Rango actualizado.");
           await gente();
         });
-        fila.append(crear("span", p.discord_nombre), sel);
+        fila.append(crear("span", quien), sel);
         return fila;
       })
     );
@@ -202,6 +211,12 @@
     return { data, error };
   }
 
+  // Desde "Mi cuenta": abrir ese ticket en Soporte.
+  addEventListener("abrir-ticket", (e) => {
+    location.hash = "soporte";
+    setTimeout(() => abrirTicket(e.detail), 50);
+  });
+
   $("#f-ticket").addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.currentTarget, d = Object.fromEntries(new FormData(form));
@@ -258,6 +273,6 @@
   db.auth.onAuthStateChange((evento, sesion) => {
     if (evento === "TOKEN_REFRESHED") return;
     // Fuera del callback para no bloquear la librería, y de uno en uno.
-    setTimeout(() => (cola = cola.then(() => iniciar(sesion)).then(noticias).catch(() => msg("Sin conexión. Recarga la página."))), 0);
+    setTimeout(() => (cola = cola.then(() => iniciar(sesion)).then(noticias).then(() => window.portal?.(db, perfil, usuario)).catch(() => msg("Sin conexión. Recarga la página."))), 0);
   });
 })();

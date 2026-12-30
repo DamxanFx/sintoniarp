@@ -120,3 +120,13 @@ button.tarjeta:hover{border-color:var(--rosa)}
 .noticia{margin-bottom:12px}
 .noticia small{display:block;margin-bottom:8px}
 .noticia p{white-space:pre-wrap;overflow-wrap:anywhere}
+.editor{margin-top:24px}
+.entrada{margin-bottom:12px}
+.entrada p{white-space:pre-wrap;overflow-wrap:anywhere}
+.entrada .btn{margin:12px 8px 0 0}
+#caja-personaje{max-width:360px}
+@media(min-width:1000px) and (max-width:1199px){nav a{padding:6px 5px;font-size:.85rem}.marca{font-size:1.1rem}}
+.persona{flex-wrap:wrap}
+.persona span{min-width:0;overflow-wrap:anywhere}
+.editor,#ticket{scroll-margin-top:80px}
+#cuenta-dentro>.tarjeta{margin-bottom:14px}
