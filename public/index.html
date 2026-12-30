@@ -29,8 +29,7 @@
     <a href="#tienda">Tienda</a>
     <a href="#reglas">Normativas</a>
     <a href="#novedades">Noticias</a>
-    <a href="#contacto">Soporte</a>
-    <a href="#cuenta" class="acceso" id="nav-cuenta">Iniciar sesión</a>
+    <a href="#soporte">Soporte</a>
   </nav>
 </header>
 
@@ -86,7 +85,7 @@
 
   <section class="llamado">
     <h2>Tu próxima historia te espera</h2>
-    <div class="acciones"><a class="btn rosa" href="#cuenta">Crear mi cuenta</a><a class="btn" href="#entrar">Ver la guía</a></div>
+    <div class="acciones"><a class="btn rosa" href="#soporte">Abrir un ticket</a><a class="btn" href="#entrar">Ver la guía</a></div>
   </section>
 </div>
 
@@ -156,6 +155,7 @@
   <details><summary>¿Cuál es la IP?</summary><p>162.35.51.99:7002</p></details>
   <details><summary>¿Qué necesito para jugar?</summary><p>GTA San Andreas y el cliente de SAMP.</p></details>
   <details><summary>¿Cómo creo mi personaje?</summary><p>Entra al servidor, regístrate y crea tu personaje.</p></details>
+  <details><summary>¿Cómo pido ayuda?</summary><p>Entra en Soporte, verifica tu Discord y abre un ticket. El equipo te responde ahí mismo.</p></details>
   <details><summary>¿Ya se puede comprar en la tienda?</summary><p>Los productos y precios se publicarán próximamente.</p></details>
 </section></div>
 
@@ -163,58 +163,66 @@
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Contacto</h2>
   <div class="tarjeta"><b>Discord oficial</b><span>Entra para hablar con la comunidad y el equipo.</span><br><a class="btn rosa discord" href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Unirse al Discord</a></div>
+  <div class="tarjeta"><b>Soporte por ticket</b><span>Para reportes, pagos, apelaciones o problemas del servidor.</span><br><a class="btn" href="#soporte">Abrir un ticket</a></div>
 </section></div>
 <div id="privacidad" class="view"><section class="estrecho">
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Privacidad</h2>
-  <p>Al crear una cuenta guardamos tu correo, tu nombre de jugador, tu rango y la fecha de registro. La contraseña la gestiona Supabase de forma cifrada y el equipo no puede leerla.</p>
-  <p>Usamos esos datos solo para darte acceso al portal. El sitio está alojado en Netlify y las cuentas en Supabase.</p>
+  <p>Para usar el soporte entras con Discord. Guardamos tu identificador, nombre y correo de Discord, si estás en el servidor de Sintonia, y los tickets y mensajes que envíes. Discord también nos muestra tu lista de servidores para comprobarlo, pero no la guardamos.</p>
+  <p>Tus tickets los ven tú y el equipo del servidor. El sitio está alojado en Netlify y los datos en Supabase.</p>
 </section></div>
 
-<div id="cuenta" class="view"><section class="estrecho">
+<div id="soporte" class="view"><section class="estrecho">
   <a class="volver" href="#inicio">Volver al inicio</a>
-  <h2>Mi cuenta</h2>
-  <div id="sin-sesion">
-    <div class="filtros" role="group" aria-label="Acceso">
-      <button type="button" data-form="f-entrar" aria-pressed="true">Iniciar sesión</button>
-      <button type="button" data-form="f-registro" aria-pressed="false">Crear cuenta</button>
-      <button type="button" data-form="f-recuperar" aria-pressed="false">Olvidé mi contraseña</button>
-    </div>
-    <form id="f-entrar" class="tarjeta">
-      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
-      <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
-      <button class="btn rosa">Iniciar sesión</button>
-    </form>
-    <form id="f-registro" class="tarjeta" hidden>
-      <label>Nombre de jugador<input name="nombre" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
-      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
-      <label>Contraseña (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
-      <button class="btn rosa">Crear cuenta</button>
-    </form>
-    <form id="f-recuperar" class="tarjeta" hidden>
-      <label>Correo<input type="email" name="correo" autocomplete="email" required></label>
-      <button class="btn rosa">Enviar enlace</button>
-    </form>
+  <h2>Soporte</h2>
+  <div id="sin-sesion" class="tarjeta">
+    <b>Verifica tu Discord</b>
+    <span>Entra con la misma cuenta que usas en el Discord del servidor.</span><br>
+    <button type="button" class="btn rosa entrar-discord">Entrar con Discord</button>
   </div>
-  <div id="con-sesion" hidden>
-    <div class="tarjeta"><b id="p-nombre"></b><span id="p-correo"></span><br>Rango: <span id="p-rol"></span><br>Miembro desde: <span id="p-fecha"></span></div>
-    <div class="rejilla dos"><div class="tarjeta"><b>Mis compras</b>Aún no disponible.</div><div class="tarjeta"><b>Mis tickets</b>Aún no disponible.</div></div>
-    <form id="f-nombre" class="tarjeta">
-      <label>Cambiar nombre de jugador<input name="nombre" pattern="[A-Za-z0-9_]{3,24}" title="De 3 a 24 letras, números o guion bajo" required></label>
-      <button class="btn rosa">Guardar nombre</button>
-    </form>
-    <button type="button" id="salir" class="btn">Cerrar sesión</button>
+  <div id="sin-miembro" class="tarjeta" hidden>
+    <b>Falta verificar que estás en el servidor</b>
+    <span>Únete al Discord de Sintonia y vuelve a verificarte.</span>
+    <div class="acciones izq"><a class="btn discord" href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Unirse al Discord</a><button type="button" class="btn rosa entrar-discord">Verificar de nuevo</button></div>
   </div>
-  <p id="cuenta-msg" class="mensaje" role="status"></p>
-</section></div>
+  <p id="soporte-msg" class="mensaje" role="status"></p>
 
-<div id="nueva-clave" class="view"><section class="estrecho">
-  <h2>Nueva contraseña</h2>
-  <form id="f-clave" class="tarjeta">
-    <label>Contraseña nueva (mínimo 8)<input type="password" name="clave" autocomplete="new-password" minlength="8" required></label>
-    <button class="btn rosa">Guardar contraseña</button>
-  </form>
-  <p id="clave-msg" class="mensaje" role="status"></p>
+  <div id="panel" hidden>
+    <div id="lista-vista">
+      <form id="f-ticket" class="tarjeta">
+        <b>Abrir un ticket</b>
+        <label>Tipo<select name="categoria"><option value="soporte">Soporte general</option><option value="pagos">Pagos</option><option value="reportes">Reportes</option><option value="apelaciones">Apelaciones</option></select></label>
+        <label>Asunto<input name="asunto" minlength="3" maxlength="100" required></label>
+        <label>Mensaje<textarea name="texto" rows="4" maxlength="2000" required></textarea></label>
+        <button class="btn rosa">Enviar ticket</button>
+      </form>
+      <h3 id="lista-titulo">Mis tickets</h3>
+      <div class="filtros" role="group" aria-label="Estado">
+        <button type="button" data-ver="abiertos" aria-pressed="true">Abiertos</button>
+        <button type="button" data-ver="cerrados" aria-pressed="false">Cerrados</button>
+      </div>
+      <div id="lista"></div>
+    </div>
+
+    <div id="ticket" hidden>
+      <button type="button" class="btn chico" id="atras">Volver a los tickets</button>
+      <h3 id="t-asunto"></h3>
+      <p id="t-datos" class="nota"></p>
+      <div id="mensajes"></div>
+      <form id="f-respuesta" class="tarjeta">
+        <label>Tu respuesta<textarea name="texto" rows="3" maxlength="2000" required></textarea></label>
+        <button class="btn rosa">Responder</button>
+      </form>
+      <div class="acciones izq">
+        <button type="button" class="btn chico" data-estado="en_proceso">Marcar en proceso</button>
+        <button type="button" class="btn chico" data-estado="cerrado">Cerrar ticket</button>
+        <button type="button" class="btn chico" data-estado="abierto">Reabrir</button>
+      </div>
+    </div>
+
+    <details id="rangos" hidden><summary>Rangos del equipo</summary><div id="gente"></div></details>
+    <p class="nota sesion"><span id="quien"></span> <button type="button" id="salir" class="btn chico">Cerrar sesión</button></p>
+  </div>
 </section></div>
 </main>
 
@@ -222,14 +230,14 @@
   <div class="pie">
     <div><b>Sintonia RolePlay</b><span>162.35.51.99:7002</span></div>
     <div><strong>Servidor</strong><a href="#entrar">Cómo jugar</a><a href="#reglas">Normativas</a><a href="#info">Información</a></div>
-    <div><strong>Cuenta</strong><a href="#cuenta">Mi cuenta</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
+    <div><strong>Ayuda</strong><a href="#soporte">Abrir un ticket</a><a href="#tienda">Tienda</a><a href="#privacidad">Privacidad</a></div>
     <div><strong>Comunidad</strong><a href="https://discord.gg/HRPmJtTyhm" target="_blank" rel="noopener">Discord</a><a href="#novedades">Noticias</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
   </div>
   <p>Sintonia RolePlay no está afiliado a Rockstar Games ni a Take-Two Interactive.</p>
 </footer>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script src="vendor/supabase.js" defer></script>
-<script src="cuenta.js" defer></script>
+<script src="soporte.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
