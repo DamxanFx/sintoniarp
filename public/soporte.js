@@ -151,6 +151,47 @@
     if (!data.length) $("#gente").append(crear("p", "Cuando alguien más entre con su Discord, aparecerá aquí."));
   }
 
+  async function noticias() {
+    const admin = !!perfil && ["dueno", "co_owner", "administrador"].includes(perfil.rol);
+    $("#f-noticia").hidden = !admin;
+    const { data, error } = await db.from("noticias").select("id,titulo,texto,creado").order("id", { ascending: false }).limit(30);
+    if (error || !data.length) {
+      const vacio = crear("div", "", "tarjeta");
+      vacio.append(crear("b", error ? "No se pudieron cargar las noticias" : "Sin anuncios por ahora"), crear("span", error ? "Vuelve a intentarlo en un momento." : "Aquí aparecerán las noticias del servidor."));
+      return $("#noticias").replaceChildren(vacio);
+    }
+    $("#noticias").replaceChildren(
+      ...data.map((n) => {
+        const caja = crear("article", "", "tarjeta noticia");
+        caja.append(crear("b", n.titulo), crear("small", new Date(n.creado).toLocaleDateString("es-DO", { dateStyle: "long" })), crear("p", n.texto));
+        if (admin) {
+          const borrar = crear("button", "Borrar", "btn chico");
+          borrar.type = "button";
+          borrar.addEventListener("click", async () => {
+            if (!confirm(`¿Borrar la noticia “${n.titulo}”?`)) return;
+            const { error } = await db.from("noticias").delete().eq("id", n.id);
+            $("#noticia-msg").textContent = error ? "No se pudo borrar." : "Noticia borrada.";
+            await noticias();
+          });
+          caja.append(borrar);
+        }
+        return caja;
+      })
+    );
+  }
+  $("#f-noticia").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget, boton = form.querySelector("button");
+    boton.disabled = true;
+    const { error } = await db.from("noticias").insert(Object.fromEntries(new FormData(form)));
+    boton.disabled = false;
+    $("#noticia-msg").textContent = error ? "No se pudo publicar. Revisa el título y el texto." : "Noticia publicada.";
+    if (error) return;
+    form.reset();
+    await noticias();
+  });
+  addEventListener("hashchange", () => location.hash === "#novedades" && noticias());
+
   // Envía a la base y muestra sus mensajes de error (están escritos en español).
   async function llamar(boton, funcion, datos) {
     boton.disabled = true;
@@ -217,6 +258,6 @@
   db.auth.onAuthStateChange((evento, sesion) => {
     if (evento === "TOKEN_REFRESHED") return;
     // Fuera del callback para no bloquear la librería, y de uno en uno.
-    setTimeout(() => (cola = cola.then(() => iniciar(sesion)).catch(() => msg("Sin conexión. Recarga la página."))), 0);
+    setTimeout(() => (cola = cola.then(() => iniciar(sesion)).then(noticias).catch(() => msg("Sin conexión. Recarga la página."))), 0);
   });
 })();

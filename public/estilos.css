@@ -117,3 +117,6 @@ button.tarjeta:hover{border-color:var(--rosa)}
 .persona{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px}
 .persona select{width:auto;margin:0}
 .sesion{margin-top:24px}
+.noticia{margin-bottom:12px}
+.noticia small{display:block;margin-bottom:8px}
+.noticia p{white-space:pre-wrap;overflow-wrap:anywhere}

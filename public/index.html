@@ -146,7 +146,14 @@
 <div id="novedades" class="view"><section>
   <a class="volver" href="#inicio">Volver al inicio</a>
   <h2>Novedades y anuncios</h2>
-  <div class="tarjeta"><b>Sin anuncios por ahora</b>Aquí aparecerán las noticias del servidor.</div>
+  <form id="f-noticia" class="tarjeta" hidden>
+    <b>Publicar noticia</b>
+    <label>Título<input name="titulo" minlength="3" maxlength="120" required></label>
+    <label>Texto<textarea name="texto" rows="4" maxlength="3000" required></textarea></label>
+    <button class="btn rosa">Publicar</button>
+  </form>
+  <p id="noticia-msg" class="mensaje" role="status"></p>
+  <div id="noticias"><div class="tarjeta"><b>Sin anuncios por ahora</b>Aquí aparecerán las noticias del servidor.</div></div>
 </section></div>
 
 <div id="faq" class="view"><section>
